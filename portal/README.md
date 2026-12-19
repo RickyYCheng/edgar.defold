@@ -13,13 +13,13 @@
 | Project URL | [RickyYCheng/edgar.defold](https://github.com/RickyYCheng/edgar.defold) |
 | Library URL | [Branch ZIP](https://github.com/RickyYCheng/edgar.defold/archive/refs/heads/main.zip). Prefer a tested release tag for the public listing. |
 | License | [MIT](../LICENSE) |
-| Tags | Mechanics, Bindings |
+| Tags | Mechanics, Tools, Utilities |
 | Thumbnail | [900 × 600 PNG](https://raw.githubusercontent.com/RickyYCheng/edgar.defold/main/portal/thumbnail.png) |
 | Intended platforms | Android, iOS, macOS, Windows, Linux, HTML5. Confirm each target for the release being listed. |
 
 ### Description
 
-> Generate dungeon floor plans for 2D and 3D games from a graph of rooms and connections. Define room shapes and door rules, add corridors and pin important rooms in place. edgar.defold returns room outlines, transforms and paired door openings on a single grid. Use that plan to lay 2D tiles or place 3D models. Your game controls elevation, wall heights and rendering. Run the C++17 generator from Lua in one call or spread the search over multiple frames with a coroutine. Based on Edgar-DotNet by Ondřej Nepožitek.
+> Generate dungeon floor plans for 2D and 3D games from Lua. Define room shapes, door positions and connections, then change the seed to explore different layouts that keep the same routes. Use the returned outlines and door pairs to paint a tilemap or place 3D models on a single floor. Run generation in one call or spread it over multiple frames with a coroutine. A native C++ port of Edgar-DotNet by Ondřej Nepožitek.
 
 ## Distribution
 

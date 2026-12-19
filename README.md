@@ -8,6 +8,13 @@ edgar.defold turns a graph of rooms and connections into a **floor plan for 2D o
 
 [中文说明](README.zh-CN.md) · [Lua API](docs/lua.md) · [Build and test](docs/testing.md) · [Asset Portal](portal/README.md)
 
+<p align="center">
+  <img src="docs/dungeon-38.svg" width="400" alt="Seed 38. Spawn is at the top right and Boss at the bottom left.">
+  <img src="docs/dungeon-73.svg" width="400" alt="Seed 73. Spawn is at the bottom left and Boss at the bottom right.">
+</p>
+
+These plans use the [same 11 rooms and 11 corridors](docs/dungeon.lua) with seeds `38` and `73`. The rooms move, but both routes from **Hall** to **Court** stay open, one through **Crypt** and the other through **Forge**.
+
 ## Install
 
 In **game.project → Project → Dependencies**, add this [library](https://defold.com/manuals/libraries/) URL and choose **Project → Fetch Libraries**.
@@ -23,6 +30,8 @@ The [native extension](https://defold.com/manuals/extensions/) registers the glo
 To run the example, open a checkout of this repository in Defold and build it. The [example script](main/main.script) advances a four-room cycle once per update, prints the result and exits. The dependency ZIP omits the example.
 
 ## Generate a layout
+
+A corridor is a room with `is_corridor = true` and exactly two ordinary neighbors. Here `bridge` joins `spawn` to `exit`. Its `hall` template allows a horizontal or vertical passage with a door at each end.
 
 ```lua
 ---@type Edgar.Level

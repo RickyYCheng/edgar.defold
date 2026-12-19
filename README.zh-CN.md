@@ -8,6 +8,13 @@ edgar.defold 根据房间和连接关系生成**适用于 2D 和 3D 游戏的地
 
 [English](README.md) · [Lua 字段和返回值](docs/lua.md) · [构建、测试与内存检查](docs/testing.md) · [Portal 发布说明](portal/README.md)
 
+<p align="center">
+  <img src="docs/dungeon-38.svg" width="400" alt="种子 38，出生点在右上，首领房在左下。">
+  <img src="docs/dungeon-73.svg" width="400" alt="种子 73，出生点在左下，首领房在右下。">
+</p>
+
+两张图使用[同一组 11 个房间和 11 条走廊](docs/dungeon.lua)，随机种子分别为 `38` 和 `73`。房间的位置变了，从 **Hall** 到 **Court** 仍有两条路，一条经过 **Crypt**，另一条经过 **Forge**。
+
 ## 安装
 
 在 Defold 中打开 `game.project → Project → Dependencies`，添加下面的地址，然后执行 **Project → Fetch Libraries**。
@@ -23,6 +30,8 @@ Defold 会根据 [ext.manifest](edgar/ext.manifest) 编译原生扩展，自动�
 想运行示例时，打开完整仓库的 `game.project`，在编辑器内构建。[示例脚本](main/main.script) 每帧推进一次搜索，生成四个首尾相连的房间，在控制台打印结果后自动退出。依赖 ZIP 里只保留库所需文件。
 
 ## 从三个房间开始
+
+走廊是一种标记为 `is_corridor = true` 的房间，必须恰好连接两个普通房间。下例中，`bridge` 连接 `spawn` 和 `exit`。它使用的 `hall` 模板两端各有一扇门，可以横放，也可以旋转 90° 竖放。
 
 ```lua
 ---@type Edgar.Level
