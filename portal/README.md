@@ -1,6 +1,6 @@
 # Asset Portal
 
-![Edgar for Defold](thumbnail.png)
+![edgar.defold](thumbnail.png)
 
 [Submit an asset](https://defold.com/submit_asset/) · [Asset Portal repository](https://github.com/defold/asset-portal) · [Library manual](https://defold.com/manuals/libraries/)
 
@@ -8,7 +8,7 @@
 
 | Field | Suggested value |
 | --- | --- |
-| Name | Edgar |
+| Name | edgar.defold |
 | Author | RickyYCheng |
 | Project URL | [RickyYCheng/edgar.defold](https://github.com/RickyYCheng/edgar.defold) |
 | Library URL | [Branch ZIP](https://github.com/RickyYCheng/edgar.defold/archive/refs/heads/main.zip). Prefer a tested release tag for the public listing. |
@@ -19,7 +19,7 @@
 
 ### Description
 
-> Generate dungeon floor plans for 2D and 3D games from a graph of rooms and connections. Define room shapes and door rules, add corridors and pin important rooms in place. Edgar returns room outlines, transforms and paired door openings on a single grid. Use that plan to lay 2D tiles or place 3D models. Your game controls elevation, wall heights and rendering. Run the C++17 generator from Lua in one call or spread the search over multiple frames with a coroutine. Based on Edgar-DotNet by Ondřej Nepožitek.
+> Generate dungeon floor plans for 2D and 3D games from a graph of rooms and connections. Define room shapes and door rules, add corridors and pin important rooms in place. edgar.defold returns room outlines, transforms and paired door openings on a single grid. Use that plan to lay 2D tiles or place 3D models. Your game controls elevation, wall heights and rendering. Run the C++17 generator from Lua in one call or spread the search over multiple frames with a coroutine. Based on Edgar-DotNet by Ondřej Nepožitek.
 
 ## Distribution
 

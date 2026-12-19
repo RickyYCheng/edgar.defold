@@ -1,4 +1,4 @@
-# Building and testing Edgar
+# Building and testing edgar.defold
 
 [README](../README.md) · [Lua API](lua.md) · [Publication](../portal/README.md)
 

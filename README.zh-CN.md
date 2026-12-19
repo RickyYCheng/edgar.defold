@@ -1,8 +1,10 @@
-<h1 align="center">
-  <img src="portal/thumbnail.png" alt="Edgar for Defold · 地牢生成器" width="600">
-</h1>
+<p align="center">
+  <img src="portal/thumbnail.png" alt="edgar.defold · 地牢生成器" width="600">
+</p>
 
-Edgar 根据房间和连接关系生成**适用于 2D 和 3D 游戏的地牢平面图**。它在同一平面上用整数坐标安排房间与走廊，返回每个房间的轮廓、位置、变换和成对的门。如何把这张平面图变成游戏场景，由你决定。
+# edgar.defold
+
+edgar.defold 根据房间和连接关系生成**适用于 2D 和 3D 游戏的地牢平面图**。它在同一平面上用整数坐标安排房间与走廊，返回每个房间的轮廓、位置、变换和成对的门。如何把这张平面图变成游戏场景，由你决定。
 
 [English](README.md) · [Lua 字段和返回值](docs/lua.md) · [构建、测试与内存检查](docs/testing.md) · [Portal 发布说明](portal/README.md)
 
@@ -80,7 +82,7 @@ local x, y, z = floor_point(exit, opening.from, 2, 0)
 print(x, y, z)
 ```
 
-对门的另一端 `opening.to` 和房间轮廓上的各个顶点做同样的转换即可。Edgar 在平面上检查房间重叠和间距，三维场景中的碰撞由游戏处理。
+对门的另一端 `opening.to` 和房间轮廓上的各个顶点做同样的转换即可。edgar.defold 在平面上检查房间重叠和间距，三维场景中的碰撞由游戏处理。
 
 ## 用协程分帧
 

@@ -1,8 +1,10 @@
-<h1 align="center">
-  <img src="portal/thumbnail.png" alt="Edgar for Defold · Dungeon Generator" width="600">
-</h1>
+<p align="center">
+  <img src="portal/thumbnail.png" alt="edgar.defold · Dungeon Generator" width="600">
+</p>
 
-Edgar turns a graph of rooms and connections into a **floor plan for 2D or 3D games**. It lays out rooms and corridors on a single plane using integer coordinates. Your game uses the resulting outlines, positions, transforms and paired door openings to build the scene.
+# edgar.defold
+
+edgar.defold turns a graph of rooms and connections into a **floor plan for 2D or 3D games**. It lays out rooms and corridors on a single plane using integer coordinates. Your game uses the resulting outlines, positions, transforms and paired door openings to build the scene.
 
 [中文说明](README.zh-CN.md) · [Lua API](docs/lua.md) · [Build and test](docs/testing.md) · [Asset Portal](portal/README.md)
 
@@ -78,7 +80,7 @@ local x, y, z = floor_point(exit, opening.from, 2, 0)
 print(x, y, z)
 ```
 
-Apply the same mapping to `opening.to` and the room's outline. Edgar checks overlap and clearance on the layout plane. Your game handles collisions in the 3D scene.
+Apply the same mapping to `opening.to` and the room's outline. edgar.defold checks overlap and clearance on the layout plane. Your game handles collisions in the 3D scene.
 
 ## Spread work over frames
 
