@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title desc">
+  <title id="title">Edgar</title>
+  <desc id="desc">Three isometric dice connected by two passages, like rooms in a dungeon.</desc>
+  <defs>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#ff8620"/><stop offset="1" stop-color="#ffcf15"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ff472c"/><stop offset="1" stop-color="#ffac18"/>
+    </linearGradient>
+    <linearGradient id="aqua" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#0a9bea"/><stop offset="1" stop-color="#00e9cd"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#1558e3"/><stop offset="1" stop-color="#0ba8e8"/>
+    </linearGradient>
+    <linearGradient id="deep" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#101e43"/><stop offset="1" stop-color="#182e58"/>
+    </linearGradient>
+    <linearGradient id="bridge" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#225abe"/><stop offset="1" stop-color="#1973ce"/>
+    </linearGradient>
+  </defs>
+  <!-- Stretch the horizontal grid by sqrt(3) for 30-degree edges. -->
+  <g transform="translate(256 256) scale(1.73205 1)" fill="#142246">
+    <!-- Upper room, one pip -->
+    <g transform="translate(65 -186)">
+      <path fill="url(#blue)" d="M-60 0 0 59 0 172-60 112Z"/>
+      <path fill="url(#deep)" d="M0 59 60 0V112L0 172Z"/>
+      <path fill="url(#coral)" d="M0-60 60 0 0 60-60 0Z"/>
+      <circle transform="matrix(.5 -.5 0 1 30 86)" r="24" fill="#ffc319"/>
+      <path d="M-46 104V36L-14 68V136Z"/>
+    </g>
+    <!-- Elevated passage from the rear room -->
+    <path fill="#123163" d="M-24-44 46-114V-70L-24 0Z"/>
+    <path fill="url(#amber)" d="M-46-66 24-136 46-114-24-44Z"/>
+    <!-- Junction, three pips -->
+    <g transform="translate(-65 -56)">
+      <path fill="url(#blue)" d="M-60 0 0 59 0 172-60 112Z"/>
+      <path fill="url(#amber)" d="M0 59 60 0V112L0 172Z"/>
+      <path fill="url(#deep)" d="M0-60 60 0 0 60-60 0Z"/>
+      <g fill="#12e3d4">
+        <circle cx="-30" r="11.5"/><circle r="11.5"/><circle cx="30" r="11.5"/>
+      </g>
+      <path d="M14 136V68L46 36V104Z"/>
+    </g>
+    <!-- Passage to the near room -->
+    <path fill="#123163" d="M-46 16 24 86V130L-46 60Z"/>
+    <path fill="url(#bridge)" d="M-46 16-24-6 46 64 24 86Z"/>
+    <!-- Lower room, two pips -->
+    <g transform="translate(65 74)">
+      <path fill="url(#deep)" d="M-60 0 0 59 0 172-60 112Z"/>
+      <path fill="url(#coral)" d="M0 59 60 0V112L0 172Z"/>
+      <path fill="url(#aqua)" d="M0-60 60 0 0 60-60 0Z"/>
+      <g transform="matrix(.5 .5 0 1 -30 86)" fill="#ff6940">
+        <circle cy="-24" r="17.5"/><circle cy="24" r="17.5"/>
+      </g>
+    </g>
+  </g>
+</svg>

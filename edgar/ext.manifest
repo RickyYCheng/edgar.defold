@@ -1,0 +1,10 @@
+name: "EdgarExt"
+
+platforms:
+    common:
+        context:
+            flags: ["-std=c++17", "-fexceptions"]
+    web:
+        context:
+            flags: ["-fwasm-exceptions"]
+            linkFlags: ["-fwasm-exceptions"]

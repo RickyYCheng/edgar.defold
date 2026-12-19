@@ -1,0 +1,12 @@
+[project]
+title = Edgar
+version = 1.0.0
+
+[bootstrap]
+main_collection = /main/main.collectionc
+
+[library]
+include_dirs = edgar
+
+[input]
+game_binding = /builtins/input/all.input_bindingc

@@ -1,0 +1,125 @@
+<img src="icon.svg" alt="Three connected dice" width="112" align="right">
+
+# Edgar for Defold
+
+Build a 2D dungeon from a graph of rooms and connections. Supply the room shapes, door rules and optional fixed positions. Edgar places the rooms on an integer grid and returns their outlines, transforms and paired doors.
+
+[中文说明](README.zh-CN.md) · [Lua API](docs/lua.md) · [Build and test](docs/testing.md) · [Asset Portal](portal/README.md)
+
+## Install
+
+In **game.project → Project → Dependencies**, add this [library](https://defold.com/manuals/libraries/) URL and choose **Project → Fetch Libraries**.
+
+```text
+https://github.com/RickyYCheng/edgar.defold/archive/refs/heads/main.zip
+```
+
+This URL tracks `main`. For reproducible releases, pin a commit or a [version tag](https://github.com/RickyYCheng/edgar.defold/tags). For local development, copy the entire `edgar/` folder next to your game's `game.project`.
+
+The [native extension](https://defold.com/manuals/extensions/) registers the global `edgar` module. Defold builds it via `edgar/ext.manifest`. Only the coroutine helper needs `require`. The runtime was tested with Bob 1.14.2. The separate extension registration path for 1.14.1 still needs a build check.
+
+To run the example, open a checkout of this repository in Defold and build it. The [example script](main/main.script) advances a four-room cycle once per update, prints the result and exits. The dependency ZIP omits the example.
+
+## Generate a layout
+
+```lua
+---@type Edgar.Level
+local level = {
+    templates = {
+        square = { width = 6, height = 6, corner_distance = 1 },
+        hall = {
+            width = 4, height = 3,
+            doors = {
+                { from = {0, 1}, to = {0, 2} },
+                { from = {4, 1}, to = {4, 2} }
+            },
+            transformations = { "identity", "rotate90" }
+        }
+    },
+    rooms = {
+        { id = "spawn", templates = { "square" } },
+        { id = "bridge", templates = { "hall" }, is_corridor = true },
+        { id = "exit", templates = { "square" } }
+    },
+    connections = { { "spawn", "bridge" }, { "bridge", "exit" } },
+    constraints = { { room = "spawn", template = "square", position = {0, 0} } }
+}
+
+local layout, err, run = edgar.generate(level, { seed = 42 })
+assert(layout, err)
+local exit = layout.by_id.exit
+print(exit.position.x, exit.position.y, run.iterations)
+for _, room in ipairs(layout.rooms) do
+    for _, door in ipairs(room.doors) do
+        local p = door.door_line.from
+        print(room.id, door.to_room, room.position.x + p.x, room.position.y + p.y)
+    end
+end
+```
+
+`room.outline` and `door.door_line` already include the selected rotation or reflection. Add `room.position` once to obtain world coordinates. Use these values to place your own tiles or game objects.
+
+## Spread work over frames
+
+Use the same `level` from above. Each `coroutine.resume` advances the search on the calling thread. With a budget of 16 iterations and 2 ms, the first limit reached causes a yield at the next safe point. A single geometry operation can take longer. Reading templates, constructing the generator and returning the final Lua tables are synchronous.
+
+```lua
+local async = require "edgar.async"
+
+function init(self)
+    self.task = assert(async.generate(level, { seed = 42 }, 16, 2))
+end
+
+function update(self, dt)
+    if not self.task then return end
+    local ok, layout, err, run = coroutine.resume(self.task)
+    if not ok then
+        self.task = nil
+        error(layout)
+    elseif layout or err then
+        self.task = nil
+        if err then print(err) else self.layout = layout end
+    end
+end
+
+function final(self)
+    if self.task then coroutine.resume(self.task, true) end
+end
+```
+
+For direct control, use `edgar.new_generator` with `:begin_generation()`, `:step(iterations, milliseconds)`, `:is_generating()` and `:cancel_generation()`. A suspended step returns `nil, nil, run` with `run.status == "running"`. The same generator can run synchronously with `:generate_layout(seed)` after completion or cancellation.
+
+The [script API](edgar/edgar.script_api) provides Defold editor help. [LuaLS declarations](edgar/edgar_types.lua) describe the nested tables and generator methods. Add `---@type Edgar.Level` to an input variable for field completion. Leave the declaration file unloaded.
+
+<a id="cpp-core"></a>
+
+## C++17 core
+
+Include `<core/edgar.h>` and link the standalone CMake target `edgar`. No Defold SDK or Lua dependency is required for the core.
+
+```cpp
+#include <core/edgar.h>
+
+int main() {
+    using namespace Edgar;
+    RoomTemplateGrid2D square(PolygonGrid2D::GetSquare(6), SimpleDoorModeGrid2D(1, 1), "square");
+    LevelDescriptionGrid2D<int> level;
+    level.AddRoom(0, {false, {square}});
+    level.AddRoom(1, {false, {square}});
+    level.AddConnection(0, 1);
+
+    GraphBasedGeneratorGrid2D<int> generator(level);
+    generator.InjectRandomGenerator(42);
+    GeneratorRun run;
+    auto layout = generator.GenerateLayout(run);
+    return layout && layout.GetRoom(0).Doors.size() == 1 ? 0 : 1;
+}
+```
+
+For frame scheduling, call `BeginGeneration()` once, then `Step(16, std::chrono::milliseconds(2))` until `Done`. The final step contains `Layout` and `Run`. Use `CancelGeneration()` to discard a paused search.
+
+The port follows [Edgar-DotNet dev at 45e4b299](https://github.com/OndrejNepozitek/Edgar-DotNet/tree/45e4b299d560b17d69a020c4fb4ed028c2ecd2c2). It retains the main generator, level, room, door, configuration space, geometry and graph APIs. C++ uses value types, templates, `std::optional` and callbacks. Search results are reproducible with a fixed seed and an iteration budget in the same build. Layouts can differ from the .NET implementation. File I/O, rendering and serialization are outside the port.
+
+## License
+
+[MIT](LICENSE) · Original algorithm by [Ondřej Nepožitek](https://github.com/OndrejNepozitek) · C++ port and Defold extension by [RickyYCheng](https://github.com/RickyYCheng).

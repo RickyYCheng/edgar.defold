@@ -1,0 +1,50 @@
+* text=auto eol=lf
+
+*.h             text
+*.cpp           text
+*.lua           text
+*.script        text
+*.script_api    text
+*.collection    text
+*.go            text
+*.project       text
+*.manifest      text
+*.cmake         text
+CMakeLists.txt  text
+*.md            text
+*.svg           text
+LICENSE         text
+*.bat           text eol=crlf
+*.cmd           text eol=crlf
+
+*.zip binary
+*.png binary
+*.jpg binary
+*.lib binary
+*.a   binary
+*.so  binary
+*.dll binary
+
+# GitHub source archives are also Defold dependency archives. Only ship
+# the project descriptor, license and the extension shared by [library].
+/*                       export-ignore
+/LICENSE                 -export-ignore
+/game.project            -export-ignore
+/edgar                   -export-ignore
+/edgar/**                export-ignore
+/edgar/ext.manifest      -export-ignore
+/edgar/edgar.script_api  -export-ignore
+/edgar/edgar_types.lua   -export-ignore
+/edgar/async.lua         -export-ignore
+/edgar/include           -export-ignore
+/edgar/include/core      -export-ignore
+/edgar/include/bind      -export-ignore
+/edgar/include/core/*.h  -export-ignore
+/edgar/include/bind/*.h  -export-ignore
+/edgar/src               -export-ignore
+/edgar/src/core          -export-ignore
+/edgar/src/bind          -export-ignore
+/edgar/src/core/*.cpp    -export-ignore
+/edgar/src/core/*.h      -export-ignore
+/edgar/src/bind/*.cpp    -export-ignore
+/edgar/src/bind/*.h      -export-ignore

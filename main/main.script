@@ -1,0 +1,58 @@
+-- Self-contained console example. Only edgar/ is shared with dependent projects.
+local async = require "edgar.async"
+
+---@return Edgar.Level
+local function make_level()
+    ---@type Edgar.Level
+    local level = {
+        templates = {
+            square = { width = 8, height = 8, door_length = 1, corner_distance = 1 },
+            long = {
+                width = 6, height = 10, corner_distance = 1,
+                transformations = { "identity", "rotate90" }
+            }
+        },
+        rooms = {},
+        connections = { { 0, 1 }, { 0, 3 }, { 1, 2 }, { 2, 3 } }
+    }
+    for id = 0, 3 do
+        level.rooms[#level.rooms + 1] = { id = id, templates = { "square", "long" } }
+    end
+    return level
+end
+
+local function fail(self, message)
+    self.task = nil
+    print("Edgar failed", message)
+    sys.exit(1)
+end
+
+function init(self)
+    self.frames = 0
+    -- One iteration per update makes the pauses easy to see in this small example.
+    local task, err = async.generate(make_level(), { seed = 42, max_iterations = 10000 }, 1, 2)
+    if not task then return fail(self, err) end
+    self.task = task
+end
+
+function update(self, dt)
+    if not self.task then return end
+    self.frames = self.frames + 1
+    local ok, layout, err, run = coroutine.resume(self.task)
+    if not ok then return fail(self, layout) end
+    if err then return fail(self, err) end
+    if not layout then return end
+
+    self.task = nil
+    if #layout.rooms ~= 4 or self.frames < 2 then return fail(self, "unexpected layout or frame count") end
+    for _, room in ipairs(layout.rooms) do
+        if #room.doors ~= 2 then return fail(self, "expected two doors per room") end
+        print(room.id, room.room_template, room.position.x, room.position.y, room.transformation)
+    end
+    print("Edgar OK", #layout.rooms, run.status, run.iterations, "iterations in", self.frames, "frames")
+    sys.exit(0)
+end
+
+function final(self)
+    if self.task then coroutine.resume(self.task, true) end
+end

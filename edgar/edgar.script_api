@@ -1,0 +1,147 @@
+- name: edgar
+  type: table
+  desc: Orthogonal, graph-based level generation on an integer grid.
+  members:
+    - name: generate
+      type: function
+      desc: Generate once. Room outlines and door lines are local to their room position.
+      parameters:
+        - name: level
+          type: table
+          desc: Named templates, rooms, connections and optional fixed constraints.
+          members:
+            - name: templates
+              type: table
+              desc: Map from template name to a rectangle or clockwise outline.
+              members:
+                - name: width
+                  type: integer
+                  desc: Width of a rectangle.
+                - name: height
+                  type: integer
+                  desc: Height of a rectangle.
+                - name: outline
+                  type: table
+                  desc: Clockwise list of {x, y} points for a custom polygon.
+                - name: door_length
+                  type: integer
+                  desc: Automatic door width. Defaults to 1.
+                - name: corner_distance
+                  type: integer
+                  desc: Space between automatic doors and corners. Defaults to 0.
+                - name: doors
+                  type: table
+                  desc: Array of manual openings with from, to, optional type and socket.
+                - name: transformations
+                  type: table
+                  desc: Allowed rotations and reflections. Defaults to identity.
+            - name: rooms
+              type: table
+              desc: Array of {id, templates, is_corridor} records. IDs may be integers or strings.
+            - name: connections
+              type: table
+              desc: Array of {from_id, to_id} pairs.
+            - name: constraints
+              type: table
+              desc: Fixed room, template, position and transformation records.
+            - name: minimum_room_distance
+              type: integer
+              desc: Minimum gap between ordinary rooms with no direct connection.
+        - name: options
+          type: table
+          optional: true
+          desc: Optional seed, search limits, template rules and annealing settings.
+          members:
+            - name: seed
+              type: integer
+              desc: Reproducible 32-bit random seed.
+            - name: max_iterations
+              type: integer
+              desc: Search iteration limit, default 100000.
+            - name: max_time_ms
+              type: integer
+              desc: Time budget in milliseconds, checked between operations.
+      returns:
+        - name: layout
+          type: table
+          desc: Rooms in input order and a by_id index, or nil on failure.
+          members:
+            - name: rooms
+              type: table
+              desc: Array of rooms with id, room_template, transformation, position, is_corridor, outline and doors.
+            - name: by_id
+              type: table
+              desc: Lookup table keyed by the original room IDs.
+        - name: error
+          type: string
+          desc: Validation message or search status on failure.
+        - name: run
+          type: table
+          desc: Status, iterations, restarts and time_ms if a search ran.
+      examples:
+        - desc: |
+            ```lua
+            local level = {
+                templates = { box = { width = 5, height = 5 } },
+                rooms = { { id = "start", templates = { "box" } } }
+            }
+            local layout = assert(edgar.generate(level, { seed = 42 }))
+            print(layout.by_id.start.position.x)
+            ```
+    - name: new_generator
+      type: function
+      desc: |
+        Create a reusable generator. Call generator:generate_layout([seed]) to run synchronously or
+        generator:begin_generation([seed]) followed by generator:step([iterations [, milliseconds]]).
+        While generator:is_generating() is true, step returns nil, nil, run. Call
+        generator:cancel_generation() to stop. Use generator:inject_random_generator(seed) when idle.
+      parameters:
+        - name: level
+          type: table
+          desc: Level description, copied on construction.
+        - name: options
+          type: table
+          optional: true
+          desc: The same options as generate.
+      returns:
+        - name: generator
+          type: userdata
+          desc: Caches geometry and advances its own seeded random stream. Use require "edgar.async" for a coroutine.
+        - name: error
+          type: string
+          desc: Validation message on failure.
+    - name: get_doors
+      type: function
+      desc: Compute door start ranges on the original template outline.
+      parameters:
+        - name: template
+          type: table
+          desc: A single template definition.
+      returns:
+        - name: ranges
+          type: table
+          desc: Each range has from, to, direction, length, type and an optional socket.
+        - name: error
+          type: string
+          desc: Validation message on failure.
+    - name: get_configuration_space
+      type: function
+      desc: Find possible relative translations of the moving template using authored coordinates.
+      parameters:
+        - name: moving
+          type: table
+          desc: Moving template definition.
+        - name: fixed
+          type: table
+          desc: Fixed template definition.
+        - name: options
+          type: table
+          optional: true
+          desc: May specify a corridor template and a direction.
+      returns:
+        - name: lines
+          type: table
+          desc: Inclusive axis-aligned line segments of valid translations.
+        - name: error
+          type: string
+          desc: Validation message on failure.

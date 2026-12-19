@@ -1,0 +1,12 @@
+/tests
+/build
+/out
+/.vs
+/docs
+/tools
+/portal
+/icon.svg
+/README.md
+/README.zh-CN.md
+/.clang-format
+/CMakeLists.txt
