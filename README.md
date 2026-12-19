@@ -1,8 +1,8 @@
-<img src="icon.svg" alt="Three connected dice" width="112" align="right">
+<h1 align="center">
+  <img src="portal/thumbnail.png" alt="Edgar for Defold · Dungeon Generator" width="600">
+</h1>
 
-# Edgar for Defold
-
-Build a 2D dungeon from a graph of rooms and connections. Supply the room shapes, door rules and optional fixed positions. Edgar places the rooms on an integer grid and returns their outlines, transforms and paired doors.
+Edgar turns a graph of rooms and connections into a **floor plan for 2D or 3D games**. It lays out rooms and corridors on a single plane using integer coordinates. Your game uses the resulting outlines, positions, transforms and paired door openings to build the scene.
 
 [中文说明](README.zh-CN.md) · [Lua API](docs/lua.md) · [Build and test](docs/testing.md) · [Asset Portal](portal/README.md)
 
@@ -57,7 +57,28 @@ for _, room in ipairs(layout.rooms) do
 end
 ```
 
-`room.outline` and `door.door_line` already include the selected rotation or reflection. Add `room.position` once to obtain world coordinates. Use these values to place your own tiles or game objects.
+## Use the floor plan in 2D or 3D
+
+The points in `room.outline` and `door.door_line` already include the selected rotation or reflection. Add `room.position` once to get their coordinates on the layout grid.
+
+- **In 2D**, fill the cells inside each outline with tiles. Multiply grid coordinates by your tile size to position sprites.
+- **In 3D**, map the same points onto a floor plane. Use room outlines to build floors and walls, leaving openings along the door segments. Your game supplies the models, wall heights, elevation changes and connections between floors.
+
+For example, in a Y-up scene, map grid X to world X and grid Y to negative Z. Here each cell spans two world units and the floor sits at Y = 0.
+
+```lua
+local function floor_point(room, point, cell_size, floor_y)
+    local x = room.position.x + point.x
+    local y = room.position.y + point.y
+    return x * cell_size, floor_y, -y * cell_size
+end
+
+local opening = exit.doors[1].door_line
+local x, y, z = floor_point(exit, opening.from, 2, 0)
+print(x, y, z)
+```
+
+Apply the same mapping to `opening.to` and the room's outline. Edgar checks overlap and clearance on the layout plane. Your game handles collisions in the 3D scene.
 
 ## Spread work over frames
 

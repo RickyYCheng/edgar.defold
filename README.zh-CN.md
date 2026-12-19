@@ -1,8 +1,8 @@
-<img src="icon.svg" width="112" align="right" alt="用走廊相连的三颗骰子">
+<h1 align="center">
+  <img src="portal/thumbnail.png" alt="Edgar for Defold · 地牢生成器" width="600">
+</h1>
 
-# Edgar for Defold
-
-把房间、连接关系和可选的固定位置交给 Edgar，它会在整数网格上安排房间与走廊，返回每个房间的轮廓、位置、变换和成对的门。
+Edgar 根据房间和连接关系生成**适用于 2D 和 3D 游戏的地牢平面图**。它在同一平面上用整数坐标安排房间与走廊，返回每个房间的轮廓、位置、变换和成对的门。如何把这张平面图变成游戏场景，由你决定。
 
 [English](README.md) · [Lua 字段和返回值](docs/lua.md) · [构建、测试与内存检查](docs/testing.md) · [Portal 发布说明](portal/README.md)
 
@@ -57,7 +57,30 @@ for _, room in ipairs(layout.rooms) do
 end
 ```
 
-`layout.rooms` 和输入顺序相同，`layout.by_id` 按原 ID 索引同一个房间表。`room.outline` 和 `door.door_line` 已经应用旋转或镜像，仍然使用房间局部坐标。加一次 `room.position` 即为世界网格坐标。将网格坐标换算成像素、铺瓦片和创建游戏对象由游戏负责。
+`layout.rooms` 和输入顺序相同，`layout.by_id` 按原 ID 索引同一个房间表。
+
+## 在 2D 和 3D 场景中使用同一张平面图
+
+`room.outline` 和 `door.door_line` 中的点已经应用旋转或镜像，仍然使用房间局部坐标。加一次 `room.position`，就得到它们在整张平面图上的网格坐标。
+
+- **在 2D 场景中**，可以在房间轮廓内铺瓦片，把网格坐标乘以每格的像素尺寸就能定位精灵。
+- **在 3D 场景中**，可以将同一组坐标映射到地面，沿房间轮廓搭建墙体，在门所在的线段留出开口。模型、墙高、地面起伏和楼层之间的连接由游戏处理。
+
+例如，在 Y 轴朝上的场景里，可以把网格 X 映射到世界 X，网格 Y 映射到世界 −Z。下面沿用上例的出口房间，每格对应 2 个世界单位，地面高度为 0。
+
+```lua
+local function floor_point(room, point, cell_size, floor_y)
+    local x = room.position.x + point.x
+    local y = room.position.y + point.y
+    return x * cell_size, floor_y, -y * cell_size
+end
+
+local opening = exit.doors[1].door_line
+local x, y, z = floor_point(exit, opening.from, 2, 0)
+print(x, y, z)
+```
+
+对门的另一端 `opening.to` 和房间轮廓上的各个顶点做同样的转换即可。Edgar 在平面上检查房间重叠和间距，三维场景中的碰撞由游戏处理。
 
 ## 用协程分帧
 

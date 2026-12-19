@@ -105,4 +105,4 @@ Time limits are cooperative. A costly geometry calculation can overrun a slice. 
 
 `layout.rooms` preserves input order. `layout.by_id[id]` refers to the same table as the corresponding array entry. A room contains `id`, `room_template`, `transformation`, `is_corridor`, `position`, `outline` and `doors`. Each door has `from_room`, `to_room`, `door_line`, `type` and an optional `socket`.
 
-Each side of an edge has its own door entry. Add the owning room's position to each endpoint. The two world-space lines coincide and have opposite orientations.
+Each side of an edge has its own door entry. Add the owning room's position to each endpoint. The two segments coincide on the layout grid and have opposite orientations. Use the same [mapping from grid to scene coordinates](../README.md#use-the-floor-plan-in-2d-or-3d) for both rooms.

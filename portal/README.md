@@ -19,7 +19,7 @@
 
 ### Description
 
-> Generate 2D dungeon layouts from a graph of rooms and connections. Define rectangular or custom orthogonal rooms, choose door shapes and sockets, add corridors, and pin important rooms in place. Use a seed to replay a layout. Run the C++17 generator from Lua in one call or spread a search over multiple frames with a coroutine. The result includes room outlines, transforms and matching doors for your own tilemap or game objects. Based on Edgar-DotNet by Ondřej Nepožitek.
+> Generate dungeon floor plans for 2D and 3D games from a graph of rooms and connections. Define room shapes and door rules, add corridors and pin important rooms in place. Edgar returns room outlines, transforms and paired door openings on a single grid. Use that plan to lay 2D tiles or place 3D models. Your game controls elevation, wall heights and rendering. Run the C++17 generator from Lua in one call or spread the search over multiple frames with a coroutine. Based on Edgar-DotNet by Ondřej Nepožitek.
 
 ## Distribution
 
