@@ -1,7 +1,8 @@
 # Defold editor, build and bundle output
-/.internal/
+/.editor_settings
+/.internal
 /.externalToolBuilders/
-/build/
+/build
 /build-*/
 /bundle/
 /dist/
