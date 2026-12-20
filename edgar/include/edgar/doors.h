@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 #pragma once
 
-#include <core/geometry.h>
+#include <edgar/geometry.h>
 #include <memory>
 #include <optional>
 #include <type_traits>

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-#include <bind/lua_api.h>
+#include "../edgar/src/bind/lua_api.h"
 #include "heap_check.h"
 #include <cstdlib>
 extern "C" {

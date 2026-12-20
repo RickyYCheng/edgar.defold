@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-#include <core/doors.h>
+#include <edgar/doors.h>
 
 namespace Edgar {
 using V = Vector2Int;

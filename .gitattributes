@@ -37,10 +37,8 @@ LICENSE         text
 /edgar/edgar_types.lua   -export-ignore
 /edgar/async.lua         -export-ignore
 /edgar/include           -export-ignore
-/edgar/include/core      -export-ignore
-/edgar/include/bind      -export-ignore
-/edgar/include/core/*.h  -export-ignore
-/edgar/include/bind/*.h  -export-ignore
+/edgar/include/edgar     -export-ignore
+/edgar/include/edgar/*.h -export-ignore
 /edgar/src               -export-ignore
 /edgar/src/core          -export-ignore
 /edgar/src/bind          -export-ignore

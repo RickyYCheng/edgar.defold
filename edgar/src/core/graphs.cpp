@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-#include <core/graphs.h>
+#include <edgar/graphs.h>
 #include "matching.h"
 #include <set>
 

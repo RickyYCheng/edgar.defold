@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "heap_check.h"
-#include <core/edgar.h>
+#include <edgar/edgar.h>
 
 namespace {
 using namespace Edgar;

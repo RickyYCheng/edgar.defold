@@ -4,6 +4,12 @@
 
 Defold builds the native extension from [ext.manifest](../edgar/ext.manifest). The CMake project is for standalone C++ use and host tests. All checks are opt-in local commands.
 
+## Native extension layout
+
+The public C++ entry point is [edgar/edgar.h](../edgar/include/edgar/edgar.h). Extender adds an extension's `include/` directory to other extensions' search paths. Keep public headers under `include/edgar/` and include them with the `edgar/` prefix. The private Lua headers live beside their implementation in `src/bind/`. The algorithm and its private helpers live in `src/core/`.
+
+The C++ namespace is `Edgar`, the registration symbol is `EdgarExt` and the Lua module is `edgar`. The layout change only affects C++ include paths. The library archive and the platform check both include all nine public headers.
+
 ## Host checks
 
 Use a C++17 compiler and CMake. The project accepts CMake 3.16 or later. The `ctest --test-dir` examples below use CMake 3.20 or later.
@@ -78,6 +84,16 @@ To limit a run, add `"-DEDGAR_ARCHS=x86_64-win32;wasm-web"` before `-P`. If Java
 
 Native extensions produce a [project-specific engine](https://defold.com/manuals/working-offline/). Running another version of Bob does not update the editor installed through Steam. Check the SDK used by the build with `java -jar bob.jar --version`.
 
-For HTML5, the WebAssembly adapter in [wasm_sjlj.cpp](../edgar/src/bind/wasm_sjlj.cpp) connects the precompiled Lua/dlib setjmp ABI in Defold 1.14.2 with native C++ exception handling. Retest both Web targets on engine upgrades, including rejected native calls, Lua `pcall`, nested coroutine errors and a subsequent successful generation. Serve the threaded bundle with cross-origin isolation enabled.
+For HTML5, the WebAssembly adapter in [wasm_sjlj.cpp](../edgar/src/bind/wasm_sjlj.cpp) connects Defold 1.14's precompiled Lua/dlib setjmp ABI to native C++ exception handling. It supplies 11 weak runtime symbols so Edgar can run alone or alongside another compatible copy. The linker can choose different objects for the throw and catch paths. Keep the shared `DefoldWasmSjljV1::Jump` type and all entry point signatures in sync across copies.
+
+The [link test](../tests/web_link.cpp) forces the throw and catch to come from different object files. It checks the jump target and return code, ordinary C++ exceptions and a subsequent successful call. With Emscripten and Node.js on the path, run these commands from the repository root with a local `build` directory. You can substitute another extension's adapter in the first command to test a mixed pair.
+
+```sh
+em++ -std=c++17 -fwasm-exceptions -fno-rtti -Dinvoke_ii=probe_invoke -Demscripten_longjmp=probe_longjmp -c edgar/src/bind/wasm_sjlj.cpp -o build/web_probe.o
+em++ -std=c++17 -fwasm-exceptions -fno-rtti -sENVIRONMENT=node -sEXIT_RUNTIME=1 tests/web_link.cpp build/web_probe.o edgar/src/bind/wasm_sjlj.cpp -o build/web_link.js
+node build/web_link.js
+```
+
+Retest both Web targets on engine upgrades, including rejected native calls, Lua `pcall`, nested coroutine errors and a subsequent successful generation. Serve the threaded bundle with cross-origin isolation enabled. Check both link orders when another extension supplies the same ABI.
 
 A successful remote engine build verifies compilation and linking. Test a running bundle on the target device and perform platform-specific signing and store checks separately.

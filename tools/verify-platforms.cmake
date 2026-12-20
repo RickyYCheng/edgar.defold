@@ -36,7 +36,7 @@ get_filename_component(EDGAR_BUILD_DIR "${EDGAR_BUILD_DIR}" ABSOLUTE)
 set(files game.project edgar/ext.manifest edgar/edgar.script_api edgar/edgar_types.lua edgar/async.lua
     main/main.collection main/main.go main/main.script)
 file(GLOB native RELATIVE "${root}"
-    "${root}/edgar/include/*/*.h" "${root}/edgar/src/*/*.cpp" "${root}/edgar/src/*/*.h")
+    "${root}/edgar/include/edgar/*.h" "${root}/edgar/src/*/*.cpp" "${root}/edgar/src/*/*.h")
 list(APPEND files ${native})
 set(snapshot "")
 foreach(file IN LISTS files)

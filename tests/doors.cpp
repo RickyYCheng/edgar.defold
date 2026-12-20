@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "test.h"
-#include <core/configuration_spaces.h>
+#include <edgar/configuration_spaces.h>
 #include <set>
 
 using namespace Edgar;

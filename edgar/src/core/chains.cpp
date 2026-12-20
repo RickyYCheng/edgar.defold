@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-#include <core/chains.h>
+#include <edgar/chains.h>
 #include <deque>
 
 namespace Edgar::detail {

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Cases from Edgar.GeneralAlgorithmsTests, plus independent lattice checks.
 #include "test.h"
-#include <core/geometry.h>
+#include <edgar/geometry.h>
 #include <set>
 
 using namespace Edgar;

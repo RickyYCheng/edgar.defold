@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 #pragma once
-#include <core/edgar.h>
+#include <edgar/edgar.h>
 #include <variant>
 extern "C" {
 #if defined(EDGAR_STANDALONE_LUA)

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include <dmsdk/sdk.h>
-#include <bind/lua_api.h>
+#include "lua_api.h"
 
 namespace {
 ExtensionResult Initialize(ExtensionParams* params) {

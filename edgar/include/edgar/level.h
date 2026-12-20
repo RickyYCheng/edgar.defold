@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 #pragma once
-#include <core/doors.h>
-#include <core/graphs.h>
+#include <edgar/doors.h>
+#include <edgar/graphs.h>
 
 namespace Edgar {
 

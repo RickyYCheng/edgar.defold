@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 #pragma once
-#include <core/geometry.h>
+#include <edgar/geometry.h>
 
 namespace Edgar::detail {
 using Rectangles = std::vector<RectangleGrid2D>;

@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 #pragma once
 
-#include <core/doors.h>
-#include <core/random.h>
+#include <edgar/doors.h>
+#include <edgar/random.h>
 
 namespace Edgar {
 enum class ConfigurationSpaceDirection { FromFixedToMoving, FromMovingToFixed, Undirected };

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 #pragma once
-#include <core/level.h>
+#include <edgar/level.h>
 #include <map>
 
 namespace Edgar {

@@ -133,7 +133,7 @@ end
 
 ## 独立 C++ 核心
 
-`edgar/include/core`、`edgar/src/core` 存放 C++17 算法和公共头文件。`edgar/include/bind`、`edgar/src/bind` 存放 Lua 接口及 Defold 注册。包含 `<core/edgar.h>` 并链接 CMake 目标 `edgar` 即可独立使用，完整示例见 [C++ 快速开始](README.md#cpp-core)。
+公共头文件放在 `edgar/include/edgar`，算法实现放在 `edgar/src/core`，Lua 绑定和 Defold 注册放在 `edgar/src/bind`。包含 `<edgar/edgar.h>` 并链接 CMake 目标 `edgar` 即可独立使用，完整示例见 [C++ 快速开始](README.md#cpp-core)。旧版 C++ 项目请将 `<core/...>` 改为 `<edgar/...>`。Lua 调用方式不变。
 
 核心保留了 `LevelDescriptionGrid2D`、`RoomTemplateGrid2D`、`GraphBasedGeneratorGrid2D` 等主要类型和 `AddRoom`、`AddConnection`、`InjectRandomGenerator`、`GenerateLayout` 等调用。C++ 侧还可直接调用 `BeginGeneration()`、`Step(16, std::chrono::milliseconds(2))` 和 `CancelGeneration()`。
 

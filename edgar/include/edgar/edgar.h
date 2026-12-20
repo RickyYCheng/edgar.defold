@@ -1,3 +1,3 @@
 // SPDX-License-Identifier: MIT
 #pragma once
-#include <core/generator.h>
+#include <edgar/generator.h>

@@ -127,10 +127,10 @@ The [script API](edgar/edgar.script_api) provides Defold editor help. [LuaLS dec
 
 ## C++17 core
 
-Include `<core/edgar.h>` and link the standalone CMake target `edgar`. No Defold SDK or Lua dependency is required for the core.
+Include `<edgar/edgar.h>` and link the standalone CMake target `edgar`. No Defold SDK or Lua dependency is required for the core. For older C++ integrations, replace `<core/...>` with `<edgar/...>` to use the [extension-specific header paths](docs/testing.md#native-extension-layout). Lua calls stay the same.
 
 ```cpp
-#include <core/edgar.h>
+#include <edgar/edgar.h>
 
 int main() {
     using namespace Edgar;

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 #pragma once
 #include "test.h"
-#include <core/edgar.h>
+#include <edgar/edgar.h>
 
 // Check the public output in authored room-local coordinates. No use of the
 // generator's placement cache, normalization offsets or internal energy data.

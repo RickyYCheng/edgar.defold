@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-#include <core/configuration_spaces.h>
+#include <edgar/configuration_spaces.h>
 #include "overlap.h"
 
 namespace Edgar {

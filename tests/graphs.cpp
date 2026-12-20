@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "test.h"
-#include <core/graphs.h>
+#include <edgar/graphs.h>
 #include <set>
 using namespace Edgar;
 using G = UndirectedAdjacencyListGraph<int>;

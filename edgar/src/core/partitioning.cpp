@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-#include <core/geometry.h>
+#include <edgar/geometry.h>
 #include "matching.h"
 
 namespace Edgar {

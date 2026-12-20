@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 #pragma once
 
-#include <core/chains.h>
-#include <core/configuration_spaces.h>
+#include <edgar/chains.h>
+#include <edgar/configuration_spaces.h>
 #include <chrono>
 #include <functional>
 
